@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // MATH — Linear Equations in One Variable</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Ctext x='50' y='64' font-family='monospace' font-size='44' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3Ex=%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <a class="btn" href="https://chanatpakorn3757.github.io/SeikoKam/" title="กลับหน้าหลัก SEIKO">◀ SEIKO</a>
+      <div class="brand">
+        <h1>SEIKO // MATH <span class="topic-pill">LINEAR EQUATIONS</span></h1>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="view-container">
+    <!-- MODE TABS -->
+    <div class="mode-tabs" id="modeTabs">
+      <button class="m-tab active" data-mode="balance">1. ตาชั่งสมดุลสมการ (ax + b = cx + d)</button>
+      <button class="m-tab" data-mode="practice">2. ฝึกแก้สมการ &amp; โจทย์ปัญหา</button>
+      <button class="m-tab" data-mode="theory">3. สรุปสมบัติการเท่ากัน &amp; สูตรลัด</button>
+    </div>
+
+    <!-- ============================================================
+         MODE 1: INTERACTIVE BALANCE SCALE & STEP SOLVER
+         ============================================================ -->
+    <section class="mode-section" id="mode-balance">
+      <div class="lab-layout">
+        <!-- LEFT: BALANCE SCALE CANVAS -->
+        <div class="canvas-panel">
+          <div class="canvas-top-bar">
+            <span class="apparatus-tag">ALGEBRAIC BALANCE SCALE</span>
+            <span class="status-badge" id="balanceStatusBadge">กำลังชั่งน้ำหนักสมการ</span>
+          </div>
+
+          <div class="equation-display" id="liveEquationBanner">2x + 3 = 1x + 7</div>
+
+          <canvas id="balanceCanvas" width="480" height="310"></canvas>
+
+          <!-- TEST X SLIDER -->
+          <div class="ctrl-box">
+            <div class="ctrl-row">
+              <label for="testXSlider">ลองแทนค่าตัวแปร (x):</label>
+              <input type="range" id="testXSlider" min="-10" max="15" step="0.5" value="2">
+              <span class="ctrl-val" id="testXVal">x = 2</span>
+            </div>
+            <div class="preset-btns">
+              <button class="btn small" id="snapSolutionBtn">🎯 ปรับ x ให้สมการสมดุลอัตโนมัติ</button>
+              <button class="btn small" id="randomEqBtn">🎲 สุ่มสมการใหม่</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: COEFFICIENTS & STEP-BY-STEP SOLUTION -->
+        <div class="inspector-panel">
+          <div class="info-card">
+            <div class="card-kicker">รูปแบบมาตรฐาน: ax + b = cx + d</div>
+            <h2>กำหนดค่าสัมประสิทธิ์และดูวิธีทำทีละขั้น</h2>
+
+            <div class="coeff-grid">
+              <div class="coeff-item">
+                <label>a (หน้า x ฝั่งซ้าย)</label>
+                <input type="number" id="coeffA" value="3" min="-20" max="20">
+              </div>
+              <div class="coeff-item">
+                <label>b (ค่าคงที่ฝั่งซ้าย)</label>
+                <input type="number" id="coeffB" value="2" min="-50" max="50">
+              </div>
+              <div class="coeff-item">
+                <label>c (หน้า x ฝั่งขวา)</label>
+                <input type="number" id="coeffC" value="1" min="-20" max="20">
+              </div>
+              <div class="coeff-item">
+                <label>d (ค่าคงที่ฝั่งขวา)</label>
+                <input type="number" id="coeffD" value="10" min="-50" max="50">
+              </div>
+            </div>
+
+            <div class="steps-box">
+              <label>วิธีแก้สมการตามสมบัติการเท่ากัน (Step-by-Step)</label>
+              <div id="stepByStepContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2: INTERACTIVE PRACTICE & WORD PROBLEMS
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-practice">
+      <div class="practice-card">
+        <div class="practice-header">
+          <div>
+            <span class="card-kicker">INTERACTIVE PROBLEM GENERATOR</span>
+            <h2>แบบฝึกหัดสมการเชิงเส้นตัวแปรเดียวและโจทย์ปัญหา</h2>
+          </div>
+          <div class="level-selector">
+            <select id="problemLevelSelect">
+              <option value="1">ระดับ 1: สมการพื้นฐาน (ax + b = c)</option>
+              <option value="2">ระดับ 2: ตัวแปรทั้ง 2 ข้าง (ax + b = cx + d)</option>
+              <option value="3">ระดับ 3: สมการวงเล็บและเศษส่วน</option>
+              <option value="4">ระดับ 4: โจทย์ปัญหาประยุกต์ (อายุ / จำนวนเต็ม)</option>
+            </select>
+            <button class="btn primary-action" id="newProblemBtn">สุ่มโจทย์ใหม่</button>
+          </div>
+        </div>
+
+        <div class="problem-prompt-box" id="problemPrompt"></div>
+
+        <div class="answer-bar">
+          <label for="userAnswerInput">คำตอบ x =</label>
+          <input type="number" step="any" id="userAnswerInput" placeholder="กรอกตัวเลข (เช่น 4 หรือ -2.5)">
+          <button class="btn primary-action" id="checkAnswerBtn">ตรวจคำตอบ</button>
+          <button class="btn" id="showHintBtn">ดูเฉลยวิธีทำ</button>
+        </div>
+
+        <div class="feedback-box hidden" id="practiceFeedback"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: THEORY & PROPERTIES OF EQUALITY
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-theory">
+      <div class="theory-grid">
+        <div class="info-card">
+          <div class="card-kicker">นิยามและรูปทั่วไป</div>
+          <h2>สมการเชิงเส้นตัวแปรเดียวคืออะไร?</h2>
+          <p class="theory-text">
+            <strong>สมการเชิงเส้นตัวแปรเดียว (Linear Equation in One Variable)</strong> คือสมการที่มีตัวแปรเพียงตัวเดียว (นิยมเขียนแทนด้วย $x$) และเลขชี้กำลังสูงสุดของตัวแปรนั้นเป็น <strong>1</strong> เท่านั้น สามารถจัดให้อยู่ในรูปทั่วไปได้เป็น:
+          </p>
+          <div class="formula-highlight">
+            ax + b = 0 &nbsp;&nbsp;(เมื่อ a, b เป็นค่าคงที่ และ a ≠ 0)
+          </div>
+          <p class="theory-text">
+            <strong>ตัวอย่างที่เป็นสมการเชิงเส้นตัวแปรเดียว:</strong> 3x − 5 = 10, &nbsp; 2(x + 1) = 4x, &nbsp; x/3 + 2 = 7<br>
+            <strong>ตัวอย่างที่ไม่ใช่:</strong> x² + 2x = 5 (กำลังสอง), &nbsp; 2x + y = 8 (มี 2 ตัวแปร), &nbsp; 1/x = 4 (ตัวแปรเป็นตัวส่วน)
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="card-kicker">หลักการแก้สมการ</div>
+          <h2>สมบัติของการเท่ากัน 4 ประการ</h2>
+          <ul class="prop-list">
+            <li><strong>1. สมบัติสมมาตร (Symmetric Property):</strong> ถ้า a = b แล้ว b = a (สลับฝั่งซ้าย-ขวาของเครื่องหมายเท่ากับได้เสมอ)</li>
+            <li><strong>2. สมบัติถ่ายทอด (Transitive Property):</strong> ถ้า a = b และ b = c แล้ว a = c</li>
+            <li><strong>3. สมบัติการบวก (Addition Property):</strong> ถ้า a = b แล้ว a + c = b + c (นำจำนวนเดียวกันมาบวกหรือลบทั้งสองข้าง สมการยังคงเป็นจริง — เป็นที่มาของการ "ย้ายข้างเปลี่ยนเครื่องหมาย")</li>
+            <li><strong>4. สมบัติการคูณ (Multiplication Property):</strong> ถ้า a = b แล้ว ac = bc และ a/c = b/c (เมื่อ c ≠ 0)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
