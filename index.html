@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SEIKO // MATH — Linear Equations in One Variable</title>
+  <title>SEIKO // MATH — Linear Equations &amp; Fractions Lab</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Ctext x='50' y='64' font-family='monospace' font-size='44' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3Ex=%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -27,11 +27,12 @@
   </header>
 
   <main class="view-container">
-    <!-- MODE TABS -->
+    <!-- MODE TABS (4 MODES) -->
     <div class="mode-tabs" id="modeTabs">
-      <button class="m-tab active" data-mode="balance">1. ตาชั่งสมดุลสมการ (ax + b = cx + d)</button>
-      <button class="m-tab" data-mode="practice">2. ฝึกแก้สมการ &amp; โจทย์ปัญหา</button>
-      <button class="m-tab" data-mode="theory">3. สรุปสมบัติการเท่ากัน &amp; สูตรลัด</button>
+      <button class="m-tab active" data-mode="balance">1. ตาชั่งสมดุล (ax + b = cx + d)</button>
+      <button class="m-tab" data-mode="fraction">2. สมการเศษส่วน (หา ค.ร.น. &amp; คูณไขว้)</button>
+      <button class="m-tab" data-mode="practice">3. ฝึกแก้สมการ &amp; โจทย์ปัญหา 5 ระดับ</button>
+      <button class="m-tab" data-mode="theory">4. ทฤษฎีเชิงลึก &amp; เทคนิคกำจัดเศษส่วน</button>
     </div>
 
     <!-- ============================================================
@@ -39,18 +40,16 @@
          ============================================================ -->
     <section class="mode-section" id="mode-balance">
       <div class="lab-layout">
-        <!-- LEFT: BALANCE SCALE CANVAS -->
         <div class="canvas-panel">
           <div class="canvas-top-bar">
             <span class="apparatus-tag">ALGEBRAIC BALANCE SCALE</span>
             <span class="status-badge" id="balanceStatusBadge">กำลังชั่งน้ำหนักสมการ</span>
           </div>
 
-          <div class="equation-display" id="liveEquationBanner">2x + 3 = 1x + 7</div>
+          <div class="equation-display" id="liveEquationBanner">3x + 2 = x + 10</div>
 
           <canvas id="balanceCanvas" width="480" height="310"></canvas>
 
-          <!-- TEST X SLIDER -->
           <div class="ctrl-box">
             <div class="ctrl-row">
               <label for="testXSlider">ลองแทนค่าตัวแปร (x):</label>
@@ -64,7 +63,6 @@
           </div>
         </div>
 
-        <!-- RIGHT: COEFFICIENTS & STEP-BY-STEP SOLUTION -->
         <div class="inspector-panel">
           <div class="info-card">
             <div class="card-kicker">รูปแบบมาตรฐาน: ax + b = cx + d</div>
@@ -99,7 +97,81 @@
     </section>
 
     <!-- ============================================================
-         MODE 2: INTERACTIVE PRACTICE & WORD PROBLEMS
+         MODE 2: FRACTIONAL LINEAR EQUATIONS SOLVER (สมการเศษส่วน)
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-fraction">
+      <div class="lab-layout">
+        <!-- LEFT: FRACTION BUILDER & VISUALIZER -->
+        <div class="canvas-panel">
+          <div class="canvas-top-bar">
+            <span class="apparatus-tag">FRACTIONAL EQUATION ENGINE</span>
+            <span class="status-badge" id="lcmBadge">ค.ร.น. ของตัวส่วน = 6</span>
+          </div>
+
+          <!-- VISUAL FRACTION DISPLAY -->
+          <div class="frac-eq-board" id="fracVisualBoard"></div>
+
+          <div class="frac-inputs-wrapper">
+            <div class="frac-group-card">
+              <div class="fg-title">ก้อนที่ 1 (ฝั่งซ้าย)</div>
+              <div class="fg-inputs">
+                <label>ตัวเศษ: <input type="number" id="fa1" value="2" min="-15" max="15"> x + <input type="number" id="fb1" value="1" min="-30" max="30"></label>
+                <label>ตัวส่วน (p ≠ 0): <input type="number" id="fp1" value="3" min="1" max="20"></label>
+              </div>
+            </div>
+
+            <div class="frac-op-select">
+              <label>เครื่องหมายเชื่อม:</label>
+              <select id="fOp">
+                <option value="1">+ (บวก)</option>
+                <option value="-1" selected>− (ลบ — ระวังการกระจายเครื่องหมาย!)</option>
+              </select>
+            </div>
+
+            <div class="frac-group-card">
+              <div class="fg-title">ก้อนที่ 2 (ฝั่งซ้าย)</div>
+              <div class="fg-inputs">
+                <label>ตัวเศษ: <input type="number" id="fa2" value="1" min="-15" max="15"> x + <input type="number" id="fb2" value="-2" min="-30" max="30"></label>
+                <label>ตัวส่วน (q ≠ 0): <input type="number" id="fq2" value="2" min="1" max="20"></label>
+              </div>
+            </div>
+
+            <div class="frac-group-card">
+              <div class="fg-title">ฝั่งขวา (= ค่าคงที่ หรือ เศษส่วน)</div>
+              <div class="fg-inputs">
+                <label>ตัวเศษขวา: <input type="number" id="frNum" value="5" min="-40" max="40"></label>
+                <label>ตัวส่วนขวา (r ≠ 0): <input type="number" id="frDen" value="6" min="1" max="20"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-btns">
+            <button class="btn small" id="randomFracBtn">🎲 สุ่มสมการเศษส่วนใหม่</button>
+            <button class="btn small" id="trapSignPresetBtn">⚠️ ตัวอย่างกับดักเครื่องหมายลบหน้าเศษส่วน</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: LCM ELIMINATION & STEP-BY-STEP -->
+        <div class="inspector-panel">
+          <div class="info-card">
+            <div class="card-kicker">เทคนิคการกำจัดตัวส่วนด้วย ค.ร.น. (LCM Method)</div>
+            <h2>วิธีทำสมการเศษส่วนทีละขั้นตอน</h2>
+
+            <div class="steps-box">
+              <label>ลำดับการคำนวณอย่างละเอียด (ไม่ข้ามขั้น)</label>
+              <div id="fracStepsContainer"></div>
+            </div>
+
+            <div class="warning-banner" id="fracTrapNote">
+              <strong>⚠️ จุดที่มักผิดพลาดในข้อสอบ:</strong> เมื่อมีเครื่องหมายลบ (−) อยู่หน้าเศษส่วน เช่น <code>−(x − 2)/2</code> ตัวส่วน 2 ครอบคลุมทั้งก้อน <strong>(x − 2)</strong> เมื่อคูณ ค.ร.น. แล้วต้องใส่วงเล็บ <code>−3(x − 2) = −3x + 6</code> เสมอ!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: INTERACTIVE PRACTICE & WORD PROBLEMS (5 LEVELS)
          ============================================================ -->
     <section class="mode-section hidden" id="mode-practice">
       <div class="practice-card">
@@ -112,8 +184,9 @@
             <select id="problemLevelSelect">
               <option value="1">ระดับ 1: สมการพื้นฐาน (ax + b = c)</option>
               <option value="2">ระดับ 2: ตัวแปรทั้ง 2 ข้าง (ax + b = cx + d)</option>
-              <option value="3">ระดับ 3: สมการวงเล็บและเศษส่วน</option>
-              <option value="4">ระดับ 4: โจทย์ปัญหาประยุกต์ (อายุ / จำนวนเต็ม)</option>
+              <option value="3" selected>ระดับ 3: สมการเศษส่วน &amp; คูณไขว้ (Fractions)</option>
+              <option value="4">ระดับ 4: วงเล็บซ้อน &amp; สมการทศนิยม</option>
+              <option value="5">ระดับ 5: โจทย์ปัญหาเชิงลึก (อายุ / อัตราเร็ว / สารละลาย)</option>
             </select>
             <button class="btn primary-action" id="newProblemBtn">สุ่มโจทย์ใหม่</button>
           </div>
@@ -123,9 +196,9 @@
 
         <div class="answer-bar">
           <label for="userAnswerInput">คำตอบ x =</label>
-          <input type="number" step="any" id="userAnswerInput" placeholder="กรอกตัวเลข (เช่น 4 หรือ -2.5)">
+          <input type="text" id="userAnswerInput" placeholder="กรอกตัวเลข หรือ เศษส่วน (เช่น 3/2 หรือ -4)">
           <button class="btn primary-action" id="checkAnswerBtn">ตรวจคำตอบ</button>
-          <button class="btn" id="showHintBtn">ดูเฉลยวิธีทำ</button>
+          <button class="btn" id="showHintBtn">ดูเฉลยวิธีทำละเอียด</button>
         </div>
 
         <div class="feedback-box hidden" id="practiceFeedback"></div>
@@ -133,39 +206,37 @@
     </section>
 
     <!-- ============================================================
-         MODE 3: THEORY & PROPERTIES OF EQUALITY
+         MODE 4: DEEP THEORY & FRACTION/DECIMAL TECHNIQUES
          ============================================================ -->
     <section class="mode-section hidden" id="mode-theory">
       <div class="theory-grid">
         <div class="info-card">
-          <div class="card-kicker">นิยามและรูปทั่วไป</div>
-          <h2>สมการเชิงเส้นตัวแปรเดียวคืออะไร?</h2>
+          <div class="card-kicker">1. โครงสร้างสมการและลักษณะคำตอบ</div>
+          <h2>สมการเชิงเส้นตัวแปรเดียวและ 3 กรณีของคำตอบ</h2>
           <p class="theory-text">
-            <strong>สมการเชิงเส้นตัวแปรเดียว (Linear Equation in One Variable)</strong> คือสมการที่มีตัวแปรเพียงตัวเดียว (นิยมเขียนแทนด้วย $x$) และเลขชี้กำลังสูงสุดของตัวแปรนั้นเป็น <strong>1</strong> เท่านั้น สามารถจัดให้อยู่ในรูปทั่วไปได้เป็น:
+            สมการเชิงเส้นตัวแปรเดียวสามารถจัดรูปมาตรฐานได้เป็น <strong>ax + b = 0</strong> (เมื่อ $a \neq 0$) แต่ในกรณีทั่วไปที่จัดรูปแล้วได้ <strong>Ax = B</strong> จะแบ่งลักษณะคำตอบได้ 3 กรณี:
           </p>
-          <div class="formula-highlight">
-            ax + b = 0 &nbsp;&nbsp;(เมื่อ a, b เป็นค่าคงที่ และ a ≠ 0)
-          </div>
-          <p class="theory-text">
-            <strong>ตัวอย่างที่เป็นสมการเชิงเส้นตัวแปรเดียว:</strong> 3x − 5 = 10, &nbsp; 2(x + 1) = 4x, &nbsp; x/3 + 2 = 7<br>
-            <strong>ตัวอย่างที่ไม่ใช่:</strong> x² + 2x = 5 (กำลังสอง), &nbsp; 2x + y = 8 (มี 2 ตัวแปร), &nbsp; 1/x = 4 (ตัวแปรเป็นตัวส่วน)
-          </p>
+          <ul class="prop-list">
+            <li><strong>กรณีที่ 1 (มีคำตอบเดียว):</strong> เมื่อ $A \neq 0$ จะได้ $x = \frac{B}{A}$ เพียงค่าเดียว</li>
+            <li><strong>กรณีที่ 2 (ไม่มีคำตอบ — No Solution):</strong> เมื่อ $A = 0$ แต่ $B \neq 0$ เช่น $0x = 5 \Rightarrow 0 = 5$ (เป็นเท็จเสมอ)</li>
+            <li><strong>กรณีที่ 3 (มีคำตอบไม่จำกัด — Infinite Solutions):</strong> เมื่อ $A = 0$ และ $B = 0$ เช่น $0x = 0 \Rightarrow 0 = 0$ (เป็นจริงทุกจำนวนจริง $x$)</li>
+          </ul>
         </div>
 
         <div class="info-card">
-          <div class="card-kicker">หลักการแก้สมการ</div>
-          <h2>สมบัติของการเท่ากัน 4 ประการ</h2>
+          <div class="card-kicker">2. เทคนิคแก้สมการเศษส่วนและทศนิยม</div>
+          <h2>4 กฎเหล็กในการจัดการสมการเศษส่วน</h2>
           <ul class="prop-list">
-            <li><strong>1. สมบัติสมมาตร (Symmetric Property):</strong> ถ้า a = b แล้ว b = a (สลับฝั่งซ้าย-ขวาของเครื่องหมายเท่ากับได้เสมอ)</li>
-            <li><strong>2. สมบัติถ่ายทอด (Transitive Property):</strong> ถ้า a = b และ b = c แล้ว a = c</li>
-            <li><strong>3. สมบัติการบวก (Addition Property):</strong> ถ้า a = b แล้ว a + c = b + c (นำจำนวนเดียวกันมาบวกหรือลบทั้งสองข้าง สมการยังคงเป็นจริง — เป็นที่มาของการ "ย้ายข้างเปลี่ยนเครื่องหมาย")</li>
-            <li><strong>4. สมบัติการคูณ (Multiplication Property):</strong> ถ้า a = b แล้ว ac = bc และ a/c = b/c (เมื่อ c ≠ 0)</li>
+            <li><strong>วิธีหา ค.ร.น. (LCM):</strong> หา ค.ร.น. ของตัวส่วนทุกพจน์ในสมการ แล้วนำ ค.ร.น. คูณตลอดทั้งฝั่งซ้ายและฝั่งขวา (อย่าลืมคูณพจน์ที่เป็นจำนวนเต็มด้วย!)</li>
+            <li><strong>วิธีคูณไขว้ (Cross-Multiplication):</strong> ใช้ได้เมื่อสมการมีเศษส่วน <strong>ฝั่งละ 1 ก้อนเท่านั้น</strong> เช่น $\frac{ax+b}{p} = \frac{cx+d}{q} \iff q(ax+b) = p(cx+d)$</li>
+            <li><strong>กับดักเครื่องหมายลบหน้าเศษส่วน:</strong> เส้นคั่นเศษส่วนทำหน้าที่เหมือนวงเล็บ เมื่อกำจัดตัวส่วนแล้วต้องคงวงเล็บไว้ก่อนกระจายเครื่องหมายลบ</li>
+            <li><strong>สมการทศนิยม:</strong> คูณด้วย $10, 100$ หรือ $1000$ ตลอดทั้งสมการตามตำแหน่งทศนิยมที่มากที่สุด เพื่อเปลี่ยนเป็นจำนวนเต็มก่อนแก้สมการ</li>
           </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
