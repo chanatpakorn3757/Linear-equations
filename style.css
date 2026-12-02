@@ -170,7 +170,7 @@ body {
 /* CONTAINER */
 .view-container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 14px 16px 36px;
   display: flex;
@@ -210,7 +210,7 @@ body {
 /* LAB LAYOUT */
 .lab-layout {
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
+  grid-template-columns: 1fr 1.12fr;
   gap: 16px;
   align-items: start;
 }
@@ -256,7 +256,7 @@ body {
   padding: 10px;
   text-align: center;
   font-family: 'Courier New', monospace;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 900;
   color: var(--accent);
   margin-bottom: 10px;
@@ -312,6 +312,110 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 4px;
+}
+
+/* FRACTION VISUAL BOARD & INPUTS */
+.frac-eq-board {
+  background: var(--bg-inset);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.v-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.v-num {
+  padding: 2px 8px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.v-den {
+  padding: 2px 8px;
+  color: var(--text-secondary);
+}
+
+.v-op {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+}
+
+.frac-inputs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.frac-group-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.fg-title {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.fg-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.fg-inputs input {
+  width: 52px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  text-align: center;
+}
+
+.frac-op-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+}
+
+.frac-op-select select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
 }
 
 /* COEFFICIENTS & STEPS */
@@ -386,15 +490,25 @@ body {
   border-radius: 0 8px 8px 0;
   margin-bottom: 7px;
   font-size: 0.82rem;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .step-row strong {
   display: block;
   font-family: 'Courier New', monospace;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 2px;
+}
+
+.warning-banner {
+  margin-top: 10px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 /* PRACTICE SECTION */
@@ -427,8 +541,8 @@ body {
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 18px;
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.04rem;
+  line-height: 1.65;
   margin-bottom: 14px;
 }
 
@@ -453,8 +567,8 @@ body {
   padding: 8px 12px;
   border-radius: 8px;
   font-family: 'Courier New', monospace;
-  font-size: 0.95rem;
-  width: 190px;
+  font-size: 0.92rem;
+  width: 240px;
 }
 
 .feedback-box {
@@ -464,7 +578,7 @@ body {
   padding: 12px 14px;
   border-radius: 0 10px 10px 0;
   font-size: 0.86rem;
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 /* THEORY GRID */
@@ -477,19 +591,6 @@ body {
 .theory-text {
   font-size: 0.86rem;
   line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-.formula-highlight {
-  background: var(--bg-inset);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-family: 'Courier New', monospace;
-  font-weight: 900;
-  font-size: 1.05rem;
-  padding: 10px 14px;
-  border-radius: 9px;
-  text-align: center;
   margin-bottom: 10px;
 }
 
